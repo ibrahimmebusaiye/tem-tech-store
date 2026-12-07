@@ -1,3 +1,5 @@
+
+import type { ReactNode } from 'react'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import SiteShell from './component/SiteShell'
@@ -18,7 +20,7 @@ export const metadata = {
     'Shop phones, accessories, phone spare parts and repair tools at TEM-TECH Communication.',
 }
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
