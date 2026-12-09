@@ -26,15 +26,6 @@ function LoginForm() {
         body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
       })
 
-      // Check if the backend is forcing MFA setup
-      if (result.mfa_setup_required) {
-        // Save the temporary token so the setup page can use it
-        sessionStorage.setItem('temtech_mfa_temp_token', result.access_token)
-        router.replace('/admin/mfa-setup')
-        return
-      }
-
-      // If MFA is not required, proceed normally
       const roles = Array.isArray(result?.roles) ? result.roles : []
       const isStaff = roles.some(role => ['super_admin', 'admin', 'manager', 'staff'].includes(role))
       
